@@ -22,3 +22,11 @@ module "nginx" {
 output "urls" {
   value = module.nginx.urls
 }
+
+output "container_name" {
+  value = module.nginx.container_name
+}
+
+output "container_ports" {
+  value = module.nginx.container_ports
+}
