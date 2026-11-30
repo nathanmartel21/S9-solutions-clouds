@@ -17,7 +17,7 @@ resource "docker_image" "nginx" {
 
 resource "docker_container" "nginx" {
   image = docker_image.nginx.image_id
-  name  = "image-nginx"
+  name  = "image-nginx-lab1"
 
   ports {
     internal = 80
