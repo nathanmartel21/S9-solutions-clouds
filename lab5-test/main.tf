@@ -89,15 +89,18 @@ resource "aws_security_group" "public" {
   description = "HTTP et HTTPS depuis Internet"
   vpc_id = data.aws_vpc.lab.id
 
-  dynamic "ingress" {
-    for_each = [80, 443]
+  ingress {
+    from_port = 80
+    to_port = 80
+    protocol = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 
-    content {
-      from_port = ingress.value
-      to_port = ingress.value
-      protocol = "tcp"
-      cidr_blocks = ["0.0.0.0/0"]
-    }
+  ingress {
+    from_port = 443
+    to_port = 443
+    protocol = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {
@@ -117,15 +120,18 @@ resource "aws_security_group" "internal" {
   description = "HTTP et HTTPS depuis le security group public uniquement"
   vpc_id = data.aws_vpc.lab.id
 
-  dynamic "ingress" {
-    for_each = [80, 443]
+  ingress {
+    from_port = 80
+    to_port = 80
+    protocol = "tcp"
+    security_groups = [aws_security_group.public.id]
+  }
 
-    content {
-      from_port = ingress.value
-      to_port = ingress.value
-      protocol = "tcp"
-      security_groups = [aws_security_group.public.id]
-    }
+  ingress {
+    from_port = 443
+    to_port = 443
+    protocol = "tcp"
+    security_groups = [aws_security_group.public.id]
   }
 
   egress {
