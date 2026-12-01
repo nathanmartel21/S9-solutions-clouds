@@ -3,3 +3,5 @@
 *.tfstate.*
 *.tfplan
 *.tfvars
+!fr.tfvars
+!de.tfvars
